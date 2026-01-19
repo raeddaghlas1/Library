@@ -1,0 +1,63 @@
+﻿@model Book
+@{
+    Layout = "_layout2";
+}
+<div class="container">
+    <h1>Books</h1>
+    <form method="post" asp-action="Books" asp-controller="Home">
+        <div asp-validation-summary="All">
+            <div class="mb-3">
+                <label asp-for="bookTitle">Book name</label>
+                <input class="inputs form-control" type="text" asp-for="bookTitle">
+            </div>
+            <label asp-for="bookDesc">Book description</label>
+            <textarea class="inputs form-control" placeholder="Book description" asp-for="bookDesc"></textarea>
+            <label>Author</label>
+            <select asp-for="AuthorId" class="form-select">
+                @foreach (var k in ViewBag.allAuthor)
+                {
+                    <option value="@k.AuthorId">@k.authorName</option>
+                }
+            </select>
+            <label asp-for="bookWritingDate">Book Writing Date</label>
+            <input asp-for="bookWritingDate" class="inputs form-control" type="text" id="bookWritingDate" placeholder="dd/mm/yyyy" />
+
+
+            <input type="submit" value="Add Book" class="btn btn-outline-success mt-3" />
+            <button class="btn btn-outline-secondary mt-3" type="reset">clear</button>
+        </div>
+    </form>
+</div>
+<div class="container">
+    <form method="post" asp-action="searchBook">
+        <input style="display:inline-block;" type="search" placeholder="search..." class="form-control my-3"
+               name="searchKey">
+        <button style="display:inline-block;" class="btn btn-outline-secondary mt-3" type="submit">search</button>
+    </form>
+
+    <table class="table table table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>name</th>
+                <th>description</th>
+                <th>Author</th>
+                <th>Book Writing Date</th>
+                <th>delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in ViewBag.allBooks)
+            {
+                <tr>
+                    <td>@a.BookId</td>
+                    <td>@a.bookTitle</td>
+                    <td>@a.bookDesc</td>
+                    <td>@a.Author.authorName</td>
+                    <td>@a.bookWritingDate</td>
+                    <td><a class="btn btn-danger" asp-action="deleteBook" asp-route-id="@a.BookId">Delete</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

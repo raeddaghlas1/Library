@@ -1,0 +1,56 @@
+﻿
+@model User
+@{
+    ViewData["Title"] = "Register Page";
+}
+<div class="text-center">
+    <h1>Register</h1>
+</div>
+<ul class="nav nav-pills nav-justified mb-3">
+    <li class="nav-item">
+        <a class="nav-link" asp-controller="Home" asp-action="Login" aria-selected="false">Login</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link active" asp-controller="Home" asp-action="Register" aria-selected="true">Register</a>
+    </li>
+</ul>
+<div class="tab-content show">
+    <div class="tab-pane fade show active">
+        <form method="post">
+            <!-- Name input -->
+            <div class="form-outline mb-4">
+                <input type="text" asp-for="userFname" class="form-control" />
+                <label class="form-label" asp-for="userFname">Name</label>
+            </div>
+
+            <!-- Username input -->
+            <div class="form-outline mb-4">
+                <input type="text" asp-for="userName" class="form-control" />
+                <label class="form-label" asp-for="userName">Username</label>
+            </div>
+
+            <!-- Email input -->
+            <div class="form-outline mb-4">
+                <input type="email" asp-for="userEmail" class="form-control" />
+                <label class="form-label" asp-for="userEmail">Email</label>
+            </div>
+
+            <!-- Password input -->
+            <div class="form-outline mb-4">
+                <input type="password" asp-for="userPass" class="form-control" />
+                <label class="form-label" asp-for="userPass">Password</label>
+            </div>
+
+            <!-- Gender input -->
+            <div class="form-outline mb-4">
+                <label>Gender : </label>
+                <label for="male">Male</label>
+                <input asp-for="userGender" type="radio" value="false" id="male" />
+                <label for="female">Female</label>
+                <input asp-for="userGender" type="radio" value="true" id="female" />
+            </div>
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-primary btn-block mb-3">Sign Up</button>
+        </form>
+    </div>
+</div>

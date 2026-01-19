@@ -1,0 +1,69 @@
+﻿@model Author
+@{
+    Layout = "_layout2";
+}
+
+<div class="container">
+    <h1>Author</h1>
+
+    <form method="post">
+        <div asp-validation-summary="All">
+
+            <div class="mb-3">
+                <label asp-for="authorName">Author Name</label>
+                <input class="inputs form-control" type="text" asp-for="authorName" />
+            </div>
+
+            <label class="mb-2">Gender</label>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" asp-for="authorGender" value="male" id="male" />
+                <label class="form-check-label" for="male">Male</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" asp-for="authorGender" value="female" id="female" />
+                <label class="form-check-label" for="female">Female</label>
+            </div>
+
+            <input type="submit" value="Add Author" class="btn btn-outline-success mt-3" />
+            <button class="btn btn-outline-secondary mt-3" type="reset">Clear</button>
+
+        </div>
+    </form>
+</div>
+
+<div class="container">
+    <form method="post" asp-action="searchAuthor">
+        <input style="display:inline-block;" type="search" placeholder="search..." class="form-control my-3" name="searchKey" />
+        <button style="display:inline-block;" class="btn btn-outline-secondary mt-3" type="submit">Search</button>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>name</th>
+                <th>gender</th>
+                <th>delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var a in ViewBag.allAuthors)
+            {
+                <tr>
+                    <td>@a.AuthorId</td>
+                    <td>@a.authorName</td>
+
+                    <!-- عرض الجندر بشكل مرتب -->
+                    <td>@a.authorGender</td>
+
+                    <td>
+                        <a class="btn btn-danger" asp-action="deleteAuthor" asp-route-id="@a.AuthorId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
